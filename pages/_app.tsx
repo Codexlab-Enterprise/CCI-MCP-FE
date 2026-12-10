@@ -7,14 +7,17 @@ import { fontSans, fontMono } from "@/config/fonts";
 
 import "@/styles/globals.css";
 import { Toaster } from "sonner";
+import { AccessGate } from "@/components/AccessGate";
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
     <NextThemesProvider attribute="class" defaultTheme="light">
-      <NuqsAdapter>
-        <Component {...pageProps} />
-      </NuqsAdapter>
-      <Toaster richColors />
+      <AccessGate>
+        <NuqsAdapter>
+          <Component {...pageProps} />
+        </NuqsAdapter>
+        <Toaster richColors />
+      </AccessGate>
     </NextThemesProvider>
   );
 }
